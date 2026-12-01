@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Wikipedia-Ereignisse holen
-        run: python erzeuge_tage.py
+        run: python -u erzeuge_tage.py
       - name: Dateien speichern
         run: |
           touch .nojekyll

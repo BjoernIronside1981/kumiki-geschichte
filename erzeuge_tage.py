@@ -7,6 +7,7 @@ unter derselben Lizenz. Für das Kumiki-Widget "Heute in der Geschichte".
 import datetime
 import json
 import os
+import re
 import sys
 import time
 import unicodedata
@@ -34,7 +35,11 @@ ERSATZ = {
 BEHALTEN = set("äöüÄÖÜß")
 
 
+BILD = re.compile(r"\s*\((?:Bild|Bilder|Foto|Fotos|Abb\.?|Abbildung)(?:\s+(?:links|rechts|oben|unten|Mitte))?\)", re.IGNORECASE)
+
+
 def saeubern(text):
+    text = BILD.sub("", text)  # Hinweise auf Startseiten-Bilder entfernen
     text = text.replace("°C", " Grad Celsius").replace("°F", " Grad Fahrenheit")
     raus = []
     for c in text:
